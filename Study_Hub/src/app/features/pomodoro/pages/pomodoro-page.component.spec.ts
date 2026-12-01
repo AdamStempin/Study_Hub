@@ -32,6 +32,7 @@ describe('PomodoroPageComponent', () => {
     await fixture.whenStable();
     const page = fixture.nativeElement as HTMLElement;
 
+    expect(page.querySelector('.timer-topbar')).toBeNull();
     expect(page.querySelector('h1')?.textContent).toContain('Make time for focus');
     expect(page.querySelector('.nav-link[aria-label="Timer"]')?.getAttribute('href')).toBe('/timer');
     expect(Array.from(page.querySelectorAll('.nav-link span')).map((item) => item.textContent?.trim()))

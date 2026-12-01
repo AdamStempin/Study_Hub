@@ -1,13 +1,12 @@
 import { signal } from '@angular/core';
 import type { Provider } from '@angular/core';
-import type { Unsubscribe } from 'firebase/firestore';
 import { FirebaseAuthService } from '../../../core/services/firebase-auth.service';
 import type { StudyTask } from '../models/study-task.model';
-import { FirestoreTaskRepository } from './firestore-task.repository';
+import { TaskApiRepository } from './task-api.repository';
 
 type NewStudyTask = Omit<StudyTask, 'id'>;
 
-export class FakeFirestoreTaskRepository {
+export class FakeTaskApiRepository {
   private tasks: StudyTask[] = [];
   private nextId = 0;
   private listener: ((tasks: StudyTask[]) => void) | null = null;
@@ -16,7 +15,7 @@ export class FakeFirestoreTaskRepository {
     _userId: string,
     onTasks: (tasks: StudyTask[]) => void,
     _onError: (error: Error) => void,
-  ): Unsubscribe {
+  ): () => void {
     this.listener = onTasks;
     onTasks([...this.tasks]);
     return () => {
@@ -61,6 +60,6 @@ export function provideTaskServiceTestDoubles(): Provider[] {
 
   return [
     { provide: FirebaseAuthService, useValue: { user, signOut: async () => {} } },
-    { provide: FirestoreTaskRepository, useClass: FakeFirestoreTaskRepository },
+    { provide: TaskApiRepository, useClass: FakeTaskApiRepository },
   ];
 }

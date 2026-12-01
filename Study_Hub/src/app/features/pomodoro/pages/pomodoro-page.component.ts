@@ -1,6 +1,5 @@
 import { computed, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import type { PomodoroSettings } from '../models/pomodoro.models';
 import { PomodoroTimerService } from '../services/pomodoro-timer.service';
 import { SidebarComponent } from '../../../layout/sidebar/sidebar.component';
@@ -14,7 +13,7 @@ interface SubjectStudySummary {
 
 @Component({
   selector: 'app-pomodoro-page',
-  imports: [FormsModule, RouterLink, SidebarComponent],
+  imports: [FormsModule, SidebarComponent],
   templateUrl: './pomodoro-page.component.html',
   styleUrl: './pomodoro-page.component.css',
 })

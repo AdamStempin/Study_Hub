@@ -2,11 +2,6 @@
   <app-sidebar />
 
   <main class="tasks-page">
-    <header class="tasks-header">
-      <a class="back-link" routerLink="/">← Dashboard</a>
-      <span class="brand">Study<span>Hub</span></span>
-    </header>
-
     @if (!isDetailPage()) {
       <section class="tasks-content">
         @if (tasks.error()) {
@@ -50,44 +45,127 @@
       </section>
     } @else if (selectedTask(); as task) {
       <section class="task-detail">
-        <a class="back-link detail-back" routerLink="/tasks">← All tasks</a>
-        <div class="detail-heading">
-          <div>
-            <p class="eyebrow">TASK DETAILS</p>
+        <a class="back-link detail-back" routerLink="/tasks">
+          <span aria-hidden="true">←</span>
+          <span>Back to all tasks</span>
+        </a>
+
+        <div class="detail-hero">
+          <div class="detail-hero-copy">
+            <p class="eyebrow"><span class="hero-indicator"></span> STUDY PLAN <span>/</span> TASK DETAILS</p>
             <h1>{{ task.subject }}</h1>
-            <p class="page-description">{{ task.completedAt !== null ? 'Completed' : 'Due' }} {{ formatDeadline(task.completedAt ?? task.dueAt) }}</p>
+            <p>{{ task.completedAt !== null ? 'Completed task' : 'Keep your next study session moving forward.' }}</p>
           </div>
-          <span class="status-pill" [class.complete-pill]="task.completedAt !== null">
-            {{ task.completedAt !== null ? 'Completed' : 'In progress' }}
-          </span>
+          <div class="hero-deadline">
+            <span class="deadline-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M8 14h3"/></svg>
+            </span>
+            <span class="deadline-copy">
+              <span>{{ task.completedAt !== null ? 'TASK DEADLINE' : 'UP NEXT' }}</span>
+              <strong>{{ formatDeadline(task.dueAt) }}</strong>
+            </span>
+          </div>
         </div>
 
-        <form class="detail-card" (ngSubmit)="saveTask()">
-          <label>
-            Subject
-            <input name="subject" type="text" maxlength="80" [(ngModel)]="taskForm.subject" required />
-          </label>
-          <label>
-            What do you need to study?
-            <textarea name="description" rows="5" maxlength="240" [(ngModel)]="taskForm.description" required></textarea>
-          </label>
-          <label>
-            Deadline
-            <input name="dueDateTime" type="datetime-local" [(ngModel)]="taskForm.dueDateTime" required />
-          </label>
-          @if (formError) {
-            <p class="form-message error-message" role="alert">{{ formError }}</p>
-          }
-          @if (savedNotice) {
-            <p class="form-message success-message" role="status">{{ savedNotice }}</p>
-          }
-          <div class="detail-actions">
-            <button class="delete-button" type="button" (click)="deleteTask()">Delete task</button>
-            <button class="complete-button" type="button" (click)="toggleComplete()">
-              {{ task.completedAt !== null ? 'Mark as incomplete' : 'Mark as complete' }}
-            </button>
-            <button class="save-button" type="submit">Save changes</button>
-          </div>
+        <form class="detail-layout" (ngSubmit)="saveTask()">
+          <section class="detail-editor">
+            <div class="editor-heading">
+              <div>
+                <span class="section-index">01 <span>/</span> EDIT TASK</span>
+                <h2>Task details</h2>
+                <p>Shape this task around what you need to get done.</p>
+              </div>
+              <span class="edit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20Z"/></svg>
+              </span>
+            </div>
+
+            <div class="detail-fields">
+              <label class="subject-field">
+                <span>Subject</span>
+                <input name="subject" type="text" maxlength="80" [(ngModel)]="taskForm.subject" required />
+              </label>
+              <label class="deadline-field">
+                <span>Due date and time</span>
+                <input name="dueDateTime" type="datetime-local" [(ngModel)]="taskForm.dueDateTime" required />
+              </label>
+              <label class="description-field">
+                <span>What do you need to study?</span>
+                <textarea name="description" rows="8" maxlength="240" [(ngModel)]="taskForm.description" required></textarea>
+                <small>{{ taskForm.description.length }} / 240 characters</small>
+              </label>
+            </div>
+
+            @if (formError) {
+              <p class="form-message error-message" role="alert">{{ formError }}</p>
+            }
+            @if (savedNotice) {
+              <p class="form-message success-message" role="status">{{ savedNotice }}</p>
+            }
+
+            <div class="detail-actions">
+              <button class="delete-button" type="button" (click)="deleteTask()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>
+                Delete task
+              </button>
+              <button class="save-button" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+                Save changes
+              </button>
+            </div>
+          </section>
+
+          <aside class="detail-aside" aria-label="Task overview">
+            <section class="status-card" [class.is-complete]="task.completedAt !== null">
+              <div class="status-card-top">
+                <span class="status-symbol" aria-hidden="true">
+                  @if (task.completedAt !== null) {
+                    <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+                  } @else {
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg>
+                  }
+                </span>
+                <span class="status-label">{{ task.completedAt !== null ? 'ALL DONE' : 'IN PROGRESS' }}</span>
+              </div>
+              <h2>{{ task.completedAt !== null ? 'Nicely done.' : 'One step at a time.' }}</h2>
+              <p>{{ task.completedAt !== null ? 'This task is marked as complete.' : 'Mark this task complete when you have finished studying.' }}</p>
+              <button
+                class="status-action"
+                [class.reopen-action]="task.completedAt !== null"
+                type="button"
+                (click)="toggleComplete()"
+              >
+                {{ task.completedAt !== null ? 'Reopen task' : 'Mark as complete' }}
+                <span aria-hidden="true">{{ task.completedAt !== null ? '↺' : '→' }}</span>
+              </button>
+            </section>
+
+            <section class="overview-card">
+              <div class="overview-heading">
+                <div>
+                  <span class="section-index">AT A GLANCE</span>
+                  <h2>Overview</h2>
+                </div>
+                <span class="overview-dots" aria-hidden="true">•••</span>
+              </div>
+              <div class="overview-row">
+                <span class="overview-icon subject-icon" aria-hidden="true">S</span>
+                <span><small>Subject</small><strong>{{ taskForm.subject || 'Untitled task' }}</strong></span>
+              </div>
+              <div class="overview-row">
+                <span class="overview-icon date-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+                </span>
+                <span><small>Deadline</small><strong>{{ formatDeadline(task.dueAt) }}</strong></span>
+              </div>
+              <div class="overview-row">
+                <span class="overview-icon note-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg>
+                </span>
+                <span><small>Study notes</small><strong>{{ taskForm.description.length }} / 240 characters</strong></span>
+              </div>
+            </section>
+          </aside>
         </form>
       </section>
     } @else {

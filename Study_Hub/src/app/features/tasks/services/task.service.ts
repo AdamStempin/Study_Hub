@@ -1,13 +1,12 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
-import type { Unsubscribe } from 'firebase/firestore';
 import { FirebaseAuthService } from '../../../core/services/firebase-auth.service';
 import type { StudyTask } from '../models/study-task.model';
-import { FirestoreTaskRepository } from './firestore-task.repository';
+import { TaskApiRepository } from './task-api.repository';
 
 @Injectable({ providedIn: 'root' })
 export class TaskService {
   private readonly auth = inject(FirebaseAuthService);
-  private readonly repository = inject(FirestoreTaskRepository);
+  private readonly repository = inject(TaskApiRepository);
   private readonly taskSignal = signal<StudyTask[]>([]);
   private activeUserId: string | null = null;
 
@@ -60,7 +59,7 @@ export class TaskService {
       }
 
       this.isLoading.set(true);
-      const unsubscribe: Unsubscribe = this.repository.watch(
+      const unsubscribe = this.repository.watch(
         user.uid,
         (tasks) => {
           if (this.activeUserId !== user.uid) {
@@ -71,8 +70,8 @@ export class TaskService {
           this.isLoading.set(false);
         },
         (error) => {
-          console.error('Could not read the signed-in user tasks from Firestore.', error);
-          this.error.set('Could not load your tasks. Check your connection and Firestore rules.');
+          console.error('Could not load the signed-in user tasks from the StudyHub API.', error);
+          this.error.set('Could not load your tasks. Check that the backend is running and accessible.');
           this.isLoading.set(false);
         },
       );
@@ -185,7 +184,7 @@ export class TaskService {
   }
 
   private reportWriteError(action: string, error: unknown): void {
-    console.error(`Could not ${action} the task in Firestore.`, error);
-    this.error.set('Could not save your task. Check your connection and Firestore rules.');
+    console.error(`Could not ${action} the task through the StudyHub API.`, error);
+    this.error.set('Could not save your task. Check that the backend is running and accessible.');
   }
 }

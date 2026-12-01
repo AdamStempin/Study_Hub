@@ -40,13 +40,9 @@
 }
 
 .brand-mark {
-  display: grid;
   width: 34px;
   height: 34px;
-  place-items: center;
-  border-radius: 11px;
-  background: linear-gradient(145deg, #72b5ff, #4569f5);
-  color: white;
+  object-fit: contain;
 }
 
 .brand-light {

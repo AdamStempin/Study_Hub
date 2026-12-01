@@ -35,36 +35,10 @@ button {
   flex-direction: column;
 }
 
-.timer-topbar {
-  display: flex;
-  height: 76px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 clamp(24px, 4vw, 58px);
-  border-bottom: 1px solid rgb(28 43 65 / 78%);
-}
-
-.topbar-title {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #aab9cf;
-  font-size: 12px;
-  font-weight: 550;
-}
-
-.back-dashboard {
-  color: #9eb4d2;
-  font-size: 12px;
-  text-decoration: none;
-  transition: color 150ms ease;
-}
-
 .timer-content {
   width: min(100%, 1500px);
   margin: 0 auto;
-  padding: 34px clamp(22px, 4vw, 58px) 36px;
+  padding: 46px clamp(22px, 4vw, 58px) 36px;
 }
 
 .timer-intro {
@@ -1001,13 +975,8 @@ button {
     padding-bottom: calc(62px + env(safe-area-inset-bottom));
   }
 
-  .timer-topbar {
-    height: 60px;
-    padding: 0 17px;
-  }
-
   .timer-content {
-    padding: 26px 16px 24px;
+    padding: 34px 16px 24px;
   }
 
   .timer-intro {

@@ -36,7 +36,7 @@ describe('TaskService', () => {
     expect(tasks.completedThisWeek()).toBe(1);
   });
 
-  it('updates and deletes a task by its Firestore identifier', async () => {
+  it('updates and deletes a task by its API identifier', async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date(2026, 9, 20, 8));
     TestBed.configureTestingModule({

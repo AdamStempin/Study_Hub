@@ -26,6 +26,10 @@ describe('TasksPageComponent', () => {
     const component = await harness.navigateByUrl(`/tasks/${taskId}`, TasksPageComponent);
 
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('History');
+    expect(harness.routeNativeElement?.querySelector('.tasks-header')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('.detail-hero')).toBeTruthy();
+    expect(harness.routeNativeElement?.querySelector('.detail-layout')).toBeTruthy();
+    expect(harness.routeNativeElement?.querySelector('.detail-aside')).toBeTruthy();
     component.taskForm = {
       subject: 'History II',
       description: 'Compare Roman republic and empire',
